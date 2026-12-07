@@ -1,0 +1,9 @@
+{
+  "name": "vuln-fixture-app",
+  "version": "1.0.0",
+  "dependencies": {
+    "express": "^4.18.2",
+    "openai": "^4.0.0",
+    "@supabase/supabase-js": "^2.39.0"
+  }
+}
