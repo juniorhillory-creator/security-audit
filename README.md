@@ -171,7 +171,7 @@ Or ask naturally for any of the 12 supported modes ([references/modes-and-mentor
 Run deterministic reconnaissance on any directory:
 
 ```bash
-node "C:\Users\menak\.gemini\config\skills\security-audit\scripts\security-recon.mjs" --target "<project_path>"
+node "C:\Users\<username>\.gemini\config\skills\security-audit\scripts\security-recon.mjs" --target "<project_path>"
 ```
 
 Add `--json` for machine-readable output.
