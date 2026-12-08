@@ -1,0 +1,25 @@
+{
+  "dependencies": {
+    "ae-cvss-calculator": "^1.0.13"
+  },
+  "name": "security-audit",
+  "version": "1.0.0",
+  "description": "**A technology-agnostic AI Security Engineering, DevSecOps, and Cybersecurity Mentorship skill for Antigravity.**",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/juniorhillory-creator/security-audit.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/juniorhillory-creator/security-audit/issues"
+  },
+  "homepage": "https://github.com/juniorhillory-creator/security-audit#readme"
+}

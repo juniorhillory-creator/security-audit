@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SecurityAuditCvssFindingResult",
+  "type": "object",
+  "required": [
+    "finding_id",
+    "verification_status",
+    "cvss",
+    "evidence_confidence",
+    "business_risk",
+    "remediation_priority"
+  ],
+  "properties": {
+    "finding_id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string" },
+    "affected_component": { "type": "string" },
+    "affected_location": { "type": "string" },
+    "verification_status": { "enum": ["CONFIRMED", "NEEDS_VALIDATION", "REJECTED"] },
+    "cvss": {
+      "type": "object",
+      "required": [
+        "version",
+        "score_type",
+        "score",
+        "severity",
+        "vector",
+        "metrics",
+        "justifications",
+        "calculation_status"
+      ],
+      "properties": {
+        "version": { "enum": ["4.0", "3.1", null] },
+        "score_type": { "enum": ["CVSS-B", "CVSS-BT", "CVSS-BE", "CVSS-BTE", "BASE", "TEMPORAL", "ENVIRONMENTAL", null] },
+        "score": { "type": ["number", "null"], "minimum": 0, "maximum": 10 },
+        "severity": { "enum": ["None", "Low", "Medium", "High", "Critical", null] },
+        "vector": { "type": ["string", "null"] },
+        "metrics": { "type": "object" },
+        "justifications": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["value", "justification", "evidence_references", "component_affected", "assessment_source"],
+            "properties": {
+              "value": { "type": "string" },
+              "justification": { "type": "string" },
+              "evidence_references": { "type": "array", "items": { "type": "string" } },
+              "component_affected": { "type": "string" },
+              "assessment_source": { "enum": ["VERIFIED", "ASSUMED", "UNKNOWN", "NOT_APPLICABLE"] }
+            }
+          }
+        },
+        "calculation_status": { "enum": ["CALCULATED", "INCOMPLETE", "PROVISIONAL", "REJECTED", "NON_CVSS"] },
+        "missing_metrics": { "type": "array", "items": { "type": "string" } },
+        "validation_errors": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "evidence_confidence": { "enum": ["HIGH", "MEDIUM", "LOW"] },
+    "business_risk": { "type": ["string", "object", "null"] },
+    "remediation_priority": { "enum": ["P0", "P1", "P2", "P3", null] }
+  }
+}
