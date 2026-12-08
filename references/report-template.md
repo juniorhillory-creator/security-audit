@@ -67,6 +67,31 @@ Use this format for `/security-audit` reports. Keep Markdown clean and PDF-reada
 - **Unverified Assumptions**: ...
 - **Recommended Next Steps**: ...
 
+## 7. API Resource Exhaustion & Rate-Limiting Assessment
+*(Include whenever the project exposes HTTP/API or authentication endpoints; keep explanations beginner-friendly and verify effectiveness rather than just package presence.)*
+
+- **Detected Deployment Architecture**: *(Single-instance vs. multi-instance/serverless, proxy/LB, state store)*
+- **Case 01 — Per-IP Rate Limiting**: *(Classification: `PROTECTED` / `PARTIALLY PROTECTED` / `UNPROTECTED` / `NEEDS REVIEW` / `NOT TESTED` + key measurements & proxy/IP findings)*
+- **Case 02 — Distributed Rate Limiting**: *(Classification: `DISTRIBUTED ENFORCEMENT VERIFIED` / `LOCAL ENFORCEMENT ONLY` / `DISTRIBUTED ENFORCEMENT INCOMPLETE` / `CENTRALIZED STORE MISCONFIGURED` / `NEEDS REVIEW` / `NOT TESTED` + fail-open/fail-closed assessment)*
+- **Case 03 — Authentication Endpoint Hardening**: *(Classification: `STRONGLY PROTECTED` / `PARTIALLY PROTECTED` / `WEAKLY PROTECTED` / `VULNERABLE` / `NEEDS REVIEW` / `NOT TESTED` + per-IP, per-account, progressive throttling, lockout safety, reset security)*
+- **Actual Rate-Limiting Implementation & Upstream Protections**: *(Middleware/gateway/WAF/CDN/timeouts/body limits)*
+- **Control Provenance Breakdown**:
+  - *In Source Code*: ...
+  - *Configured in Infrastructure*: ...
+  - *Dynamically Verified*: ...
+  - *Untested (`NOT TESTED`)*: ...
+- **Identified Weaknesses, Evidence & Affected Files**: *(Relative paths + line numbers)*
+- **Risk & Business Impact**: ...
+- **Recommended Improvements**: ...
+- **Tests Performed & Unverified Assumptions**: ...
+- **Production-Readiness Gaps**: ...
+
+| Case | Security Objective | Tier Status | Remaining Weakness |
+|---|---|---|---|
+| Case 01 | Prevent basic single-source API abuse | ... | ... |
+| Case 02 | Enforce consistent limits across multiple servers | ... | ... |
+| Case 03 | Protect authentication and account integrity | ... | ... |
+
 ---
 # Level 2: Advanced Technical Appendix
 
@@ -91,4 +116,8 @@ Use this format for `/security-audit` reports. Keep Markdown clean and PDF-reada
 | Check ID | Category | Component | Methodology | Tool | Status | Evidence | Limitations |
 |---|---|---|---|---|---|---|---|
 | CORE-01 | Default Credentials & Weak Auth | ... | ... | ... | PASS / FAIL / NEEDS REVIEW / NOT TESTED / NOT APPLICABLE | ... | ... |
+| API-RL-01 | Case 01: Per-IP Rate Limiting | ... | ... | ... | PASS / FAIL / NEEDS REVIEW / NOT TESTED / NOT APPLICABLE | ... | ... |
+| API-RL-02 | Case 02: Distributed Rate Limiting | ... | ... | ... | PASS / FAIL / NEEDS REVIEW / NOT TESTED / NOT APPLICABLE | ... | ... |
+| API-RL-03 | Case 03: Auth Endpoint Hardening | ... | ... | ... | PASS / FAIL / NEEDS REVIEW / NOT TESTED / NOT APPLICABLE | ... | ... |
+| API-UPSTREAM | Upstream WAF/CDN/Timeout/Body Limits | ... | ... | ... | PASS / FAIL / NEEDS REVIEW / NOT TESTED / NOT APPLICABLE | ... | ... |
 ```

@@ -4,13 +4,13 @@ Assign specialist focus areas based on the Project Security Profile. Only run sp
 
 1. **Authentication & Identity Auditor**
    - *Scope*: Login, signup, password hashing, MFA, session/JWT lifecycle, OAuth/OIDC, password reset.
-   - *Focus*: Default credentials, brute-force/rate limits, weak hashing, JWT `alg`/expiry/signature validation, session fixation.
+   - *Focus*: Default credentials, brute-force/rate limits, weak hashing, JWT `alg`/expiry/signature validation, session fixation. See Case 03 in [api-resource-exhaustion.md](./api-resource-exhaustion.md).
 2. **Authorization & Access-Control Auditor**
    - *Scope*: Middleware, route guards, RBAC/ABAC, ownership checks, DB Row-Level Security (RLS).
    - *Focus*: IDOR/BOLA, horizontal/vertical privilege escalation, client-side role checks, missing server-side enforcement.
 3. **API Security Auditor**
    - *Scope*: REST/GraphQL/RPC endpoints, webhooks, rate limiting, pagination, CORS, input schemas.
-   - *Focus*: OWASP API Top 10, mass assignment, resource exhaustion, SSRF, webhook signature/replay protection.
+   - *Focus*: OWASP API Top 10, mass assignment, resource exhaustion, SSRF, webhook signature/replay protection. See Cases 01–02 & Upstream Protections in [api-resource-exhaustion.md](./api-resource-exhaustion.md).
 4. **Database & Data-Flow Auditor**
    - *Scope*: SQL/NoSQL queries, ORMs, migrations, DB roles, backup/export scripts, logging.
    - *Focus*: SQLi/NoSQLi, over-privileged DB users, unencrypted/exposed PII, secrets in logs.
