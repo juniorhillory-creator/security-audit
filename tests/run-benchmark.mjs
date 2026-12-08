@@ -26,6 +26,7 @@ const requiredFiles = [
   'references/ai-llm-security.md',
   'references/verification-and-risk.md',
   'references/specialists.md',
+  'references/api-resource-exhaustion.md',
   'references/modes-and-mentorship.md',
   'references/devops-devsecops.md',
   'references/report-template.md'
@@ -56,6 +57,14 @@ check('Required plugin files exist', () => {
 check('SKILL.md preserves name: security-audit frontmatter', () => {
   const content = fs.readFileSync(path.join(skillRoot, 'SKILL.md'), 'utf8');
   assert.match(content, /^---\r?\nname:\s*security-audit\r?\n/);
+});
+
+check('Three-tier API resource exhaustion docs & report template section exist', () => {
+  const apiDoc = fs.readFileSync(path.join(skillRoot, 'references', 'api-resource-exhaustion.md'), 'utf8');
+  assert.ok(apiDoc.includes('CASE 01') && apiDoc.includes('CASE 02') && apiDoc.includes('CASE 03'));
+  assert.ok(apiDoc.includes('Fail-Open') && apiDoc.includes('Fail-Closed'));
+  const tpl = fs.readFileSync(path.join(skillRoot, 'references', 'report-template.md'), 'utf8');
+  assert.ok(tpl.includes('API Resource Exhaustion & Rate-Limiting Assessment'));
 });
 
 // 2. Benchmark on vuln-app
