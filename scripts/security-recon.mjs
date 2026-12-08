@@ -64,7 +64,8 @@ const SINK_PATTERNS = [
   { id: 'HINT-GHA-WRITEALL', category: 'CI/CD Excessive Permissions', regex: /permissions:\s*write-all\b/g },
   { id: 'HINT-DOCKER-ROOT', category: 'Container Running as Root', regex: /^\s*USER\s+root\b/gm },
   { id: 'HINT-K8S-PRIV', category: 'K8s Privileged / Escalation Container', regex: /\b(?:privileged|allowPrivilegeEscalation)\s*:\s*true\b/g },
-  { id: 'HINT-IAC-PUBLIC-CIDR', category: 'IaC Public Network Exposure', regex: /(?:0\.0\.0\.0\/0|::\/0)/g }
+  { id: 'HINT-IAC-PUBLIC-CIDR', category: 'IaC Public Network Exposure', regex: /(?:0\.0\.0\.0\/0|::\/0)/g },
+  { id: 'HINT-TRUST-PROXY-WILDCARD', category: 'Wildcard Proxy Trust (IP Spoofing Risk)', regex: /app\.set\s*\(\s*['"`]trust proxy['"`]\s*,\s*true\s*\)|['"`]trust proxy['"`]\s*:\s*true\b/g }
 ];
 
 const TOOLS_TO_PROBE = [
@@ -167,6 +168,8 @@ function detectFrameworksFromPackageJson(pkgPath, rootDir) {
   const aiPackages = new Set();
   const databases = new Set();
   const authPackages = new Set();
+  const rateLimitPackages = new Set();
+  const cachePackages = new Set();
 
   try {
     const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
@@ -208,12 +211,26 @@ function detectFrameworksFromPackageJson(pkgPath, rootDir) {
     mapMatch('langchain', aiPackages, 'LangChain');
     mapMatch('@modelcontextprotocol/sdk', aiPackages, 'MCP SDK');
 
+    mapMatch('express-rate-limit', rateLimitPackages, 'express-rate-limit');
+    mapMatch('rate-limiter-flexible', rateLimitPackages, 'rate-limiter-flexible');
+    mapMatch('@upstash/ratelimit', rateLimitPackages, '@upstash/ratelimit');
+    mapMatch('@fastify/rate-limit', rateLimitPackages, '@fastify/rate-limit');
+    mapMatch('@nestjs/throttler', rateLimitPackages, '@nestjs/throttler');
+    mapMatch('bottleneck', rateLimitPackages, 'Bottleneck');
+
+    mapMatch('redis', cachePackages, 'Redis');
+    mapMatch('ioredis', cachePackages, 'ioredis');
+    mapMatch('@upstash/redis', cachePackages, 'Upstash Redis');
+    mapMatch('memcached', cachePackages, 'Memcached');
+
     return {
       relPath: path.relative(rootDir, pkgPath),
       frameworks: [...frameworks],
       databases: [...databases],
       authPackages: [...authPackages],
-      aiPackages: [...aiPackages]
+      aiPackages: [...aiPackages],
+      rateLimitPackages: [...rateLimitPackages],
+      cachePackages: [...cachePackages]
     };
   } catch {
     return null;
@@ -383,7 +400,11 @@ function formatMarkdown(report) {
   if (report.packageInsights.length > 0) {
     out.push(`\n## Package Insights`);
     for (const p of report.packageInsights) {
-      out.push(`- **${p.relPath}**: Frameworks=[${p.frameworks.join(', ')}] | DB=[${p.databases.join(', ')}] | Auth=[${p.authPackages.join(', ')}] | AI=[${p.aiPackages.join(', ')}]`);
+      const extra = [];
+      if (p.rateLimitPackages?.length) extra.push(`RateLimit=[${p.rateLimitPackages.join(', ')}]`);
+      if (p.cachePackages?.length) extra.push(`Cache=[${p.cachePackages.join(', ')}]`);
+      const suffix = extra.length ? ` | ${extra.join(' | ')}` : '';
+      out.push(`- **${p.relPath}**: Frameworks=[${p.frameworks.join(', ')}] | DB=[${p.databases.join(', ')}] | Auth=[${p.authPackages.join(', ')}] | AI=[${p.aiPackages.join(', ')}]${suffix}`);
     }
   }
 
