@@ -20,11 +20,14 @@ const requiredFiles = [
   'SKILL.md',
   'README.md',
   'scripts/security-recon.mjs',
+  'scripts/cvss-engine.mjs',
+  'tests/cvss-engine.test.mjs',
   'references/project-intelligence.md',
   'references/tool-orchestration.md',
   'references/audit-categories.md',
   'references/ai-llm-security.md',
   'references/verification-and-risk.md',
+  'references/cvss-finding.schema.json',
   'references/specialists.md',
   'references/api-resource-exhaustion.md',
   'references/modes-and-mentorship.md',
@@ -136,6 +139,11 @@ check('Tool probe returns availability status for all configured tools', () => {
   for (const t of vulnReport.tools) {
     assert.equal(typeof t.available, 'boolean');
   }
+});
+
+const cvssTestOut = execFileSync(process.execPath, [path.join(__dirname, 'cvss-engine.test.mjs')], { encoding: 'utf8' });
+check('CVSS engine test suite passes', () => {
+  assert.match(cvssTestOut, /CVSS Engine Tests:\s+\d+\s+passed,\s+0\s+failed/);
 });
 
 console.log('\n=== Benchmark Summary ===');
