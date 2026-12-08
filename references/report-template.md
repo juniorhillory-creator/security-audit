@@ -99,17 +99,21 @@ Use this format for `/security-audit` reports. Keep Markdown clean and PDF-reada
 *(For each finding from Section 3, preserve full engineering evidence without duplicating Level 1 prose.)*
 
 ### [FINDING-ID] Vulnerability Name
-- **Technical Severity**: ... | **Evidence Confidence**: High / Medium / Low | **Remediation Priority**: P0 / P1 / P2 / P3
-- **CVSS (4.0 / 3.1)**: *(Vector & score only if all metrics are verified; otherwise state `Not calculated` and list missing runtime/environment metrics)*
+- **Affected Component & Location**: `component` (`relative/path:line`)
+- **Verification Status**: `CONFIRMED` / `NEEDS_VALIDATION` / `REJECTED` | **Scoring Status**: `CALCULATED` / `PROVISIONAL` / `INCOMPLETE` / `NON_CVSS`
+- **CVSS**: Version (`4.0` / `3.1`) | Type (`CVSS-B` / `CVSS-BT` / `CVSS-BE` / `CVSS-BTE` / `BASE`) | Score (`X.X` or `null`) | Severity (`Critical` / `High` / `Medium` / `Low` / `None`)
+- **Vector**: `CVSS:4.0/...` *(generated & validated by `scripts/cvss-engine.mjs`; omit or mark `N/A` if `INCOMPLETE`/`NON_CVSS`)*
+- **Metric Breakdown & Justifications**: *(List each Base/Threat/Env metric, value, `VERIFIED`/`ASSUMED`/`UNKNOWN`/`NOT_APPLICABLE` source, affected component, and evidence)*
+- **Independent Risk Dimensions**: Evidence Confidence (`HIGH`/`MEDIUM`/`LOW`) | Business Risk (`...`) | Remediation Priority (`P0`/`P1`/`P2`/`P3`)
 - **Technical & Data-Flow Analysis**: *(Source -> path -> sink, reachability, attacker privileges, and existing controls)*
 - **Existing Code** *(secrets redacted, `.env*` variables excluded)*:
   ```text
   relative/path:line -> snippet
   ```
-- **Attack Scenario**: *(Realistic, authorized educational scenario)*
-- **Tool Outputs**: *(Relevant scanner/recon evidence)*
+- **Attack Scenario & Technical/Business Impact**: *(Realistic, authorized educational scenario + technical & business impact)*
+- **Tool Outputs & Evidence References**: *(Relevant scanner/recon/engine evidence)*
 - **Full Remediation Example**: *(Idiomatic secure code for the detected stack)*
-- **Verification Procedure**: *(Exact command, test, or inspection steps)*
+- **Verification Procedure & Post-Fix Status**: *(Exact command, test, or inspection steps + `FIXED` / `NOT FIXED` / `AWAITING VERIFICATION`)*
 
 ## B. Detailed Security Coverage Ledger
 

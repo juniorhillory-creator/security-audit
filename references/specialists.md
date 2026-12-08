@@ -2,6 +2,8 @@
 
 Assign specialist focus areas based on the Project Security Profile. Only run specialists relevant to the detected architecture—avoid duplicating checks across specialists.
 
+> **Centralized CVSS Rule**: Specialists must never compute CVSS scores or construct vectors independently. Pass verified evidence and metric selections to `scripts/cvss-engine.mjs` per [verification-and-risk.md](./verification-and-risk.md).
+
 1. **Authentication & Identity Auditor**
    - *Scope*: Login, signup, password hashing, MFA, session/JWT lifecycle, OAuth/OIDC, password reset.
    - *Focus*: Default credentials, brute-force/rate limits, weak hashing, JWT `alg`/expiry/signature validation, session fixation. See Case 03 in [api-resource-exhaustion.md](./api-resource-exhaustion.md).
